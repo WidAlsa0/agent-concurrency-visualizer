@@ -65,6 +65,8 @@ Either way, over a long run both sides settle at the pace of the slower one. Tha
 
 The **Break** button swaps in a queue with one real bug. **Fix** puts the correct queue back with the same settings and the same luck, so you can compare the two.
 
+![A consumer's paddle breaks in two when it takes from an empty buffer, then Fix plays the same moment safely](docs/break.gif)
+
 | Bug | What goes wrong |
 |---|---|
 | **`if`, not `while`** | A consumer wakes up and doesn't check the buffer again. Another consumer has already taken the item, so it takes from an empty buffer and crashes. |
