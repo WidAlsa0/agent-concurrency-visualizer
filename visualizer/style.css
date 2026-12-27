@@ -1,0 +1,78 @@
+@font-face {
+  font-family: "VT323";
+  src: url("vt323.woff2");
+}
+
+/* The two colors everything uses: first for light mode, then for dark. */
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#faf6ec, #1b1a17);
+  --ink: light-dark(black, #f3eee0);
+}
+
+body {
+  max-width: 900px;
+  margin: 20px auto 8px;
+  padding: 0 16px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "VT323", monospace;
+  font-size: 20px;
+}
+
+/* The title sits in the center, with the button on the right of the same row. */
+header { position: relative; margin: 43px 0 12px; }
+
+h1 {
+  margin: 0;
+  font-size: 46px;
+  font-weight: normal;
+  text-align: center;
+  /* right, down, blur, color: a gray mixed from our two colors */
+  text-shadow: 3px 3px 0 color-mix(in srgb, var(--ink) 30%, var(--paper));
+}
+
+button, select {
+  padding: 2px 10px;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+button:hover, select:hover { background-color: var(--ink); color: var(--paper); }
+
+/* We turn off the browser's own dropdown style, which put the text too low. */
+#speed {
+  appearance: none;
+  width: 80px;
+  text-align: center;
+  text-align-last: center;
+}
+#speed option { background: var(--paper); color: var(--ink); }
+
+#theme { position: absolute; right: 0; top: 9px; font-size: 17px; }
+
+#controls { display: flex; justify-content: center; gap: 8px; margin: 6px 0; }
+#play { width: 80px; }  /* so it doesn't change size between Play and Pause */
+.arrow { width: 18px; fill: currentColor; shape-rendering: crispEdges; }
+#back .arrow { transform: scaleX(-1); }  /* the same arrow, flipped */
+#caption { margin: 0; text-align: center; }
+
+/* The drawing shrinks on short windows, so the page never needs to scroll. */
+#stage { display: block; width: 100%; max-height: calc(100vh - 221px); }
+#position { width: 100%; accent-color: var(--ink); }
+
+/* Shapes inside the drawing */
+#stage { fill: var(--ink); }
+text { font-size: 19px; }
+.heading { font-size: 17px; text-anchor: middle; }
+.producer { text-anchor: end; }
+.consumer { text-anchor: start; }
+.item-name { font-size: 14px; text-anchor: middle; }
+.count { font-size: 24px; text-anchor: middle; }
+.count-label { font-size: 15px; text-anchor: middle; }
+
+.slot { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.hollow { fill: none; stroke: var(--ink); stroke-width: 1.5; }

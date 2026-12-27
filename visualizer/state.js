@@ -1,0 +1,93 @@
+// Notes on each event when that agent's next event happens.
+// For make_started and work_started, that is when the job ends.
+function addEndTimes(events) {
+  const nextTime = {};
+  for (const event of [...events].reverse()) {
+    event.endTime = nextTime[event.agent] ?? event.time;
+    nextTime[event.agent] = event.time;
+  }
+}
+
+// Works out what the situation was after the first `count` events.
+function buildState(events, count) {
+  const state = { capacity: 0, closed: false, buffer: [], agents: {}, made: 0, done: 0, failed: 0 };
+  for (const event of events.slice(0, count)) {
+    applyEvent(state, event);
+  }
+  return state;
+}
+
+// Changes the state to include one more event.
+function applyEvent(state, event) {
+  const agent = state.agents[event.agent];
+
+  switch (event.type) {
+    case "run_started":
+      state.capacity = event.settings.capacity;
+      addAgents(state, "producer", "P", event.settings.producers);
+      addAgents(state, "consumer", "C", event.settings.consumers);
+      break;
+    case "make_started":
+      agent.status = "making";
+      agent.item = event.item;
+      agent.startTime = event.time;
+      agent.endTime = event.endTime;
+      break;
+    case "wait":
+      if (agent.status === "making") state.made += 1;
+      agent.status = "waiting";
+      break;
+    case "put":
+      if (agent.status === "making") state.made += 1;
+      state.buffer.push(event.item);
+      agent.status = "ready";
+      agent.item = null;
+      break;
+    case "get":
+      const front = state.buffer.shift();
+      if (front !== event.item) {
+        throw new Error(`Event ${event.seq}: the log says ${event.item} left, but ${front} was at the front`);
+      }
+      agent.status = "ready";
+      agent.item = event.item;
+      break;
+    case "work_started":
+      agent.status = "working";
+      agent.startTime = event.time;
+      agent.endTime = event.endTime;
+      break;
+    case "attempt_failed":
+      agent.status = "attempt failed";
+      break;
+    case "done":
+      state.done += 1;
+      agent.status = "ready";
+      agent.item = null;
+      break;
+    case "failed":
+      state.failed += 1;
+      agent.status = "failed";
+      agent.item = null;
+      break;
+    case "closed":
+      state.closed = true;
+      break;
+    case "stopped":
+      agent.status = "stopped";
+      break;
+    default:
+      throw new Error(`Event ${event.seq} has an unknown type: ${event.type}`);
+  }
+
+  if (event.depth !== undefined && event.depth !== state.buffer.length) {
+    throw new Error(
+      `Event ${event.seq}: the log says depth ${event.depth}, but we have ${state.buffer.length}`
+    );
+  }
+}
+
+function addAgents(state, role, letter, howMany) {
+  for (let n = 1; n <= howMany; n++) {
+    state.agents[`${letter}${n}`] = { role: role, status: "ready", item: null };
+  }
+}
