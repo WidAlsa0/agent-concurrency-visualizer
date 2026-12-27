@@ -3,15 +3,16 @@ import time
 
 
 class EventLog:
-    def __init__(self, show=False):
+    def __init__(self, show=False, clock=time.monotonic):
         self.events = []
         self.show = show
-        self.start = time.monotonic()
+        self.clock = clock  # real time, unless we're given another clock
+        self.start = clock()
 
     def record(self, type, **details):
         event = {
             "seq": len(self.events) + 1,
-            "time": round(time.monotonic() - self.start, 3),
+            "time": round(self.clock() - self.start, 3),
             "type": type,
             **details,
         }

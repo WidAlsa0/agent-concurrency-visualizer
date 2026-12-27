@@ -31,47 +31,56 @@ function describe({ type, agent, item, reason, attempt }) {
   }
 }
 
-async function start() {
-  const events = await loadEvents("run.jsonl");
+let show = null;  // the run on screen: its events, player and drawing
+
+function showRun(events) {
   addEndTimes(events);
   const player = new Player(buildTimeline(events));
   slider.max = player.end;
+  show = { events: events, player: player, count: 0, scene: null };
+}
 
-  // Each control only tells the player what to do. The next frame shows the result.
-  find("play").addEventListener("click", () => player.playOrPause());
-  find("restart").addEventListener("click", () => player.restart());
-  find("back").addEventListener("click", () => player.back());
-  find("next").addEventListener("click", () => player.next());
-  slider.addEventListener("input", () => player.seek(Number(slider.value)));
+// Each control only tells the player what to do. The next frame shows the result.
+find("play").addEventListener("click", () => show.player.playOrPause());
+find("restart").addEventListener("click", () => show.player.restart());
+find("back").addEventListener("click", () => show.player.back());
+find("next").addEventListener("click", () => show.player.next());
+slider.addEventListener("input", () => show.player.seek(Number(slider.value)));
 
-  let previousNow = null;
-  let shownCount = 0;  // which event is drawn right now
-  let scene = null;
+let previousNow = null;
 
-  function frame(now) {
-    // Move our clock on, by at most 0.1s in case the tab was hidden.
-    if (previousNow !== null) {
-      const elapsed = Math.min(0.1, (now - previousNow) / 1000);
-      player.advance(elapsed * Number(speed.value));
-    }
-    previousNow = now;
+function frame(now) {
+  const { events, player } = show;
 
-    const moment = player.moment();
-    if (moment.count !== shownCount) {
-      const before = buildState(events, moment.count - 1);
-      const after = buildState(events, moment.count);
-      scene = drawScene(before, after, moment.event);
-      shownCount = moment.count;
-    }
-    animate(scene, moment);
-
-    slider.value = player.screenTime;
-    find("play").textContent = player.playing ? "Pause" : "Play";
-    caption.textContent =
-      `${moment.runTime.toFixed(2)}s: ${describe(moment.event)} (${moment.count} of ${events.length})`;
-    requestAnimationFrame(frame);
+  // Move our clock on, by at most 0.1s in case the tab was hidden.
+  if (previousNow !== null) {
+    const elapsed = Math.min(0.1, (now - previousNow) / 1000);
+    player.advance(elapsed * Number(speed.value));
   }
+  previousNow = now;
+
+  const moment = player.moment();
+  if (moment.count !== show.count) {
+    const before = buildState(events, moment.count - 1);
+    const after = buildState(events, moment.count);
+    show.scene = drawScene(before, after, moment.event);
+    show.count = moment.count;  // which event is drawn right now
+  }
+  animate(show.scene, moment);
+
+  slider.value = player.screenTime;
+  find("play").textContent = player.playing ? "Pause" : "Play";
+  caption.textContent =
+    `${moment.runTime.toFixed(2)}s: ${describe(moment.event)} (${moment.count} of ${events.length})`;
   requestAnimationFrame(frame);
+}
+
+// Open with the saved run, so there is something to watch while Python loads.
+async function start() {
+  const events = await loadEvents("run.jsonl");
+  showRun(events);
+  requestAnimationFrame(frame);
+  setUpSettings({ ...events[0].settings }, showRun);
 }
 
 // Start with the viewer's own setting, then switch on each click.

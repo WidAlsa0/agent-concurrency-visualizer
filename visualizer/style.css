@@ -11,7 +11,7 @@
 }
 
 body {
-  max-width: 900px;
+  max-width: 1120px;
   margin: 20px auto 8px;
   padding: 0 16px;
   background: var(--paper);
@@ -41,7 +41,8 @@ button, select {
   font: inherit;
   cursor: pointer;
 }
-button:hover, select:hover { background-color: var(--ink); color: var(--paper); }
+button:disabled { opacity: 0.4; cursor: default; }
+button:enabled:hover, select:hover, .changed { background-color: var(--ink); color: var(--paper); }
 
 /* We turn off the browser's own dropdown style, which put the text too low. */
 #speed {
@@ -61,8 +62,8 @@ button:hover, select:hover { background-color: var(--ink); color: var(--paper); 
 #caption { margin: 0; text-align: center; }
 
 /* The drawing shrinks on short windows, so the page never needs to scroll. */
-#stage { display: block; width: 100%; max-height: calc(100vh - 221px); }
-#position { width: 100%; accent-color: var(--ink); }
+#stage { display: block; width: 100%; max-width: 900px; margin: 0 auto; max-height: calc(100vh - 221px); }
+#position { display: block; width: 100%; max-width: 900px; margin: 4px auto; accent-color: var(--ink); }
 
 /* Shapes inside the drawing */
 #stage { fill: var(--ink); }
@@ -77,3 +78,27 @@ text { font-size: 19px; }
 
 .slot { fill: none; stroke: var(--ink); stroke-width: 1.5; }
 .hollow { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+
+/* The settings panel opens into the empty space on the left of the drawing. */
+main { position: relative; }
+#gear { position: absolute; left: 0; top: 5px; padding: 4px 6px; line-height: 0; }
+#gear svg { width: 22px; fill: currentColor; shape-rendering: crispEdges; }
+
+#settings { position: absolute; left: 0; top: 0; width: 150px; }
+#choices { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.choice { display: grid; grid-template-columns: 34px 1fr 34px; align-items: center; text-align: center; }
+.choice span { grid-column: 1 / 4; font-size: 17px; }
+.choice output { font-size: 22px; }
+.choice button { padding: 0; }
+#run, #shuffle { width: 100%; margin-bottom: 8px; }
+#problem { margin: 0; font-size: 15px; }
+
+/* On a narrow window there is no empty space, so it opens above the drawing. */
+@media (max-width: 1060px) {
+  #settings { position: static; width: auto; max-width: 480px; margin: 0 auto 12px; }
+  #choices { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .choice { width: 110px; }
+}
+@media (max-width: 800px) {
+  h1 { margin: 0 110px 0 50px; font-size: 26px; text-shadow: none; }
+}

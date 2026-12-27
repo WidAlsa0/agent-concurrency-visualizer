@@ -7,11 +7,22 @@
 </head>
 <body>
   <header>
+    <button id="gear" aria-label="Settings" title="Settings" aria-expanded="false">
+      <svg viewBox="0 0 11 11"><path d="M4 0h3v1h-3zM1 1h2v1h-2zM4 1h3v1h-3zM8 1h2v1h-2zM1 2h9v1h-9zM2 3h7v1h-7zM0 4h4v1h-4zM7 4h4v1h-4zM0 5h4v1h-4zM7 5h4v1h-4zM0 6h4v1h-4zM7 6h4v1h-4zM2 7h7v1h-7zM1 8h9v1h-9zM1 9h2v1h-2zM4 9h3v1h-3zM8 9h2v1h-2zM4 10h3v1h-3z"/></svg>
+    </button>
     <h1>Agent Concurrency Visualizer</h1>
     <button id="theme">Light / dark</button>
   </header>
 
-  <svg id="stage" viewBox="0 0 800 350"></svg>
+  <main>
+    <aside id="settings" hidden>
+      <div id="choices"></div>
+      <button id="run" disabled>Loading...</button>
+      <button id="shuffle" disabled>Shuffle</button>
+      <p id="problem"></p>
+    </aside>
+    <svg id="stage" viewBox="0 0 800 350"></svg>
+  </main>
 
   <input id="position" type="range" min="0" step="any" value="0" aria-label="Position in the run">
   <div id="controls">
@@ -35,6 +46,7 @@
   <script src="timeline.js"></script>
   <script src="player.js"></script>
   <script src="draw.js"></script>
+  <script src="settings.js"></script>
   <script src="main.js"></script>
 </body>
 </html>
