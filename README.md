@@ -19,8 +19,9 @@ Producers on the left make items and put them in the buffer. Consumers on the ri
 | Ball bouncing off a paddle | An attempt failed, and the agent tries again |
 | Ball breaking apart | The item is completed |
 | Ball dropping off the screen | The item failed for good |
+| Paddle breaking in two | The agent crashed |
 
-You can pause, step one event at a time, or drag the slider to any moment. The gear opens the settings. **Run** starts a new run with them, and **New luck** keeps the settings but changes the random timing and failures.
+You can pause, step one event at a time, or drag the slider to any moment. The gear opens the settings. **Run** starts a new run with them, and **New luck** keeps the settings but changes the random timing and failures. **Break** switches on a real concurrency bug.
 
 The agents are simulated for now: they wait for random amounts of time, and some of their attempts fail.
 
@@ -60,6 +61,21 @@ Either way, over a long run both sides settle at the pace of the slower one. Tha
 
 **The cost of a bigger buffer.** If the consumers are the bottleneck, extra slots only mean that more items are waiting in line, and each one waits longer before anyone starts on it.
 
+## Break it on purpose
+
+The **Break** button swaps in a queue with one real bug. **Fix** puts the correct queue back with the same settings and the same luck, so you can compare the two.
+
+| Bug | What goes wrong |
+|---|---|
+| **`if`, not `while`** | A consumer wakes up and doesn't check the buffer again. Another consumer has already taken the item, so it takes from an empty buffer and crashes. |
+| **No lock** | Two producers see the same free slot before either one uses it. Both add an item, and the buffer goes over its limit. |
+| **No closing signal** | The buffer closes, but nobody wakes the consumers who are asleep. All the work is done, yet the program never ends. |
+| **No buffer limit** | Producers never wait. Nothing crashes, but if they're faster than the consumers, the line keeps growing. |
+
+The first two are the same mistake in two forms: **acting on something that was true earlier.** `while` makes an agent look again after waiting, and the lock keeps what it saw true until it acts.
+
+**A bug can hide.** The wrong code can run hundreds of times without a problem, until the timing or the team is just right. That's why each button also picks a setup where its bug is likely to show. To count how often each one appears, run `python try_bugs.py` in the `simulation` folder.
+
 ## Run it yourself
 
 You need Python 3.11 or newer. From the main folder:
@@ -82,5 +98,4 @@ They check hundreds of random runs: nothing is lost or taken twice, the buffer n
 
 ## What's next
 
-- Switches that break the queue on purpose, such as `if` instead of `while`, to show what goes wrong
 - Real AI agents in place of the simulated ones
