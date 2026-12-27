@@ -40,17 +40,26 @@ function setUpSettings(current, showRun) {
 
   function problem(message) {
     find("problem").textContent = `Python problem: ${message}`;
+    breakPanel.problem(`Python problem: ${message}`);
     runButton.textContent = "Run";
   }
+
+  const breakPanel = setUpBreakPanel((changes) => {
+    Object.assign(wanted, changes);
+    refresh();
+    run();
+  });
 
   worker.addEventListener("message", ({ data }) => {
     if (data.type === "error") {
       problem(data.message);
       return;
     }
+    if (data.type === "ready") breakPanel.ready(data.setups);
     if (data.type === "events") {
       Object.assign(current, data.events[0].settings);
       refresh();
+      breakPanel.showBug(current.bug);
       showRun(data.events);
     }
     runButton.textContent = "Run";

@@ -1,16 +1,17 @@
 // Notes on each event when that agent's next event happens.
 // For make_started and work_started, that is when the job ends.
+// After a crash some jobs never end, so their time is Infinity.
 function addEndTimes(events) {
   const nextTime = {};
   for (const event of [...events].reverse()) {
-    event.endTime = nextTime[event.agent] ?? event.time;
+    event.endTime = nextTime[event.agent] ?? Infinity;
     nextTime[event.agent] = event.time;
   }
 }
 
 // Works out what the situation was after the first `count` events.
 function buildState(events, count) {
-  const state = { capacity: 0, closed: false, buffer: [], agents: {}, made: 0, done: 0, failed: 0 };
+  const state = { capacity: 0, limited: true, closed: false, buffer: [], agents: {}, made: 0, done: 0, failed: 0 };
   for (const event of events.slice(0, count)) {
     applyEvent(state, event);
   }
@@ -25,6 +26,7 @@ function applyEvent(state, event) {
   switch (event.type) {
     case "run_started":
       state.capacity = event.settings.capacity;
+      state.limited = event.settings.bug !== "no_limit";
       addAgents(state, "producer", "P", event.settings.producers);
       addAgents(state, "consumer", "C", event.settings.consumers);
       break;
@@ -73,6 +75,11 @@ function applyEvent(state, event) {
     case "closed":
       state.closed = true;
       break;
+    case "crashed":
+      agent.status = "crashed";
+      break;
+    case "stuck":
+      break;  // nobody changes: they all just keep waiting
     case "stopped":
       agent.status = "stopped";
       break;
@@ -101,6 +108,11 @@ function trackIdleTime(agent, event) {
 function idleTime(agent, runTime) {
   const current = agent.waitingSince === null ? 0 : runTime - agent.waitingSince;
   return agent.idle + current;
+}
+
+// True when a bug let in more items than the buffer has room for.
+function isOverfull(state) {
+  return state.limited && state.buffer.length > state.capacity;
 }
 
 // Items finished per second so far.

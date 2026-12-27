@@ -13,13 +13,14 @@ async function loadEvents(path) {
   return text.trim().split("\n").map((line) => JSON.parse(line));
 }
 
-// Says what happened in a plain sentence.
-function describe({ type, agent, item, reason, attempt }) {
+// Says what happened in a plain sentence. `state` is how things are after the event.
+function describe({ type, agent, item, reason, attempt, error }, state) {
   switch (type) {
     case "run_started": return "The run starts";
     case "make_started": return `${agent} starts making ${item}`;
     case "wait": return `${agent} is waiting: the buffer is ${reason}`;
-    case "put": return `${agent} puts ${item} in the buffer`;
+    case "put":
+      return isOverfull(state) ? `${agent} puts ${item} in the buffer, past its limit` : `${agent} puts ${item} in the buffer`;
     case "get": return `${agent} takes ${item} from the buffer`;
     case "work_started":
       return attempt === 1 ? `${agent} starts working on ${item}` : `${agent} tries ${item} again`;
@@ -27,8 +28,17 @@ function describe({ type, agent, item, reason, attempt }) {
     case "done": return `${agent} finished ${item}`;
     case "failed": return `${agent} gave up on ${item}`;
     case "closed": return "The buffer closes: no more items are coming";
+    case "crashed":
+      return error === "IndexError" ? `${agent} crashed: it took from an empty buffer` : `${agent} crashed: ${error}`;
+    case "stuck": return `Stuck: nobody will ever wake ${waitingAgents(state)}`;
     case "stopped": return `${agent} is finished`;
   }
+}
+
+// The names of everyone who is waiting, such as "C2 and C3".
+function waitingAgents(state) {
+  const names = Object.keys(state.agents).filter((name) => state.agents[name].status === "waiting");
+  return new Intl.ListFormat("en").format(names);
 }
 
 let show = null;  // the run on screen: its events, player and drawing
@@ -71,7 +81,7 @@ function frame(now) {
   slider.value = player.screenTime;
   find("play").textContent = player.playing ? "Pause" : "Play";
   caption.textContent =
-    `${moment.runTime.toFixed(2)}s: ${describe(moment.event)} (${moment.count} of ${events.length})`;
+    `${moment.runTime.toFixed(2)}s: ${describe(moment.event, show.scene.state)} (${moment.count} of ${events.length})`;
   requestAnimationFrame(frame);
 }
 

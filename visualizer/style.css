@@ -93,11 +93,22 @@ main { position: relative; }
 #run, #shuffle { width: 100%; margin-bottom: 8px; }
 #problem { margin: 0; font-size: 15px; }
 
+/* The Break panel does the same on the right. */
+#break-panel { position: absolute; right: 0; top: 0; width: 158px; }
+#break-panel button { width: 100%; }
+#bugs { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+#bugs[hidden] { display: none; }
+#bugs button { padding: 2px 6px; font-size: 17px; }
+#fix { margin-top: 8px; }
+#bug-note { margin: 12px 0 0; font-size: 16px; line-height: 1.15; }
+#bug-note.closed { margin-top: 4px; text-align: center; }
+
 /* On a narrow window there is no empty space, so it opens above the drawing. */
 @media (max-width: 1060px) {
   #settings { position: static; width: auto; max-width: 480px; margin: 0 auto 12px; }
   #choices { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 12px; }
   .choice { width: 110px; }
+  #break-panel { position: static; margin: 0 auto 12px; }
 }
 @media (max-width: 800px) {
   h1 { margin: 0 110px 0 50px; font-size: 26px; text-shadow: none; }

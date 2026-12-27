@@ -6,6 +6,7 @@ const MOVE_SECONDS = {
   attempt_failed: 0.4,  // ball bounces off the paddle
   done: 0.4,            // ball shreds
   failed: 0.8,          // ball drops off the screen
+  crashed: 0.6,         // paddle breaks in two
   stopped: 0.3,         // paddle fades out
 };
 

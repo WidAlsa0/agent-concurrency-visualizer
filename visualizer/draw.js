@@ -25,9 +25,12 @@ function agentPosition(state, name) {
 }
 
 // Slot 0 is the front of the line, so it goes on the right, by the consumers.
+// Extra items continue to the left of the slots, and everything shrinks if it gets crowded.
 function slotPosition(state, index) {
-  const width = Math.min(46, 320 / state.capacity);
-  const rightEdge = BUFFER_X + (width * state.capacity) / 2;
+  const items = state.buffer.length;
+  const slots = state.limited ? state.capacity : Math.max(8, items);
+  const width = Math.min(46, 160 / (Math.max(slots, items) - slots / 2));
+  const rightEdge = BUFFER_X + (width * slots) / 2;
   return { x: rightEdge - (index + 0.5) * width, y: MIDDLE, width: width };
 }
 
@@ -41,8 +44,8 @@ function itemPositions(state) {
     }
   }
   state.buffer.forEach((item, index) => {
-    const { x, y } = slotPosition(state, index);
-    positions[item] = { x: x, y: y, exists: true };
+    const { x, y, width } = slotPosition(state, index);
+    positions[item] = { x: x, y: y, exists: true, space: width };
   });
   return positions;
 }
@@ -75,7 +78,8 @@ function drawScene(before, after, event) {
 }
 
 function drawWords(state) {
-  const count = `${state.buffer.length} of ${state.capacity}`;
+  const items = state.buffer.length;
+  const count = state.limited ? `${items} of ${state.capacity}` : `${items}, no limit`;
   const buffer = state.closed ? `BUFFER, CLOSED (${count})` : `BUFFER (${count})`;
   addShape(stage, "text", { x: PRODUCER_X, y: 24, class: "heading" }, "PRODUCERS");
   addShape(stage, "text", { x: BUFFER_X, y: 24, class: "heading" }, buffer);
@@ -92,8 +96,9 @@ function drawCount(offset, label, value) {
   return addShape(stage, "text", { x: BUFFER_X + offset, y: 322, class: "count" }, value);
 }
 
-// Draws [ ] around each slot.
+// Draws [ ] around each slot. Without a limit, there are no slots.
 function drawSlots(state) {
+  if (!state.limited) return;
   const top = MIDDLE - 11;
   const bottom = MIDDLE + 11;
   for (let i = 0; i < state.capacity; i++) {
@@ -113,12 +118,24 @@ function drawPaddles(state) {
     const { x, y, inward, paddleHeight } = agentPosition(state, name);
     addShape(stage, "text", { x: x - inward * 16, y: y + 4, class: agent.role }, name);
     const idle = addShape(stage, "text", { x: x - inward * 16, y: y + 19, class: `${agent.role} idle` });
+    if (agent.status === "crashed") {
+      return { halves: drawBrokenPaddle(x, y, paddleHeight), name: name, agent: agent, idle: idle };
+    }
     const shape = addShape(stage, "rect", {
       x: x - 5, y: y - paddleHeight / 2, width: 10, height: paddleHeight, rx: 2,
       class: agent.status === "failed" ? "hollow" : "paddle",
     });
     return { shape: shape, name: name, agent: agent, idle: idle };
   });
+}
+
+// Two halves with jagged ends. `animate` pushes them apart.
+function drawBrokenPaddle(x, y, height) {
+  const half = height / 2;
+  return [
+    { shape: addShape(stage, "path", { d: `M -5 ${-half} h 10 V -1 l -3 -3 l -3 4 l -4 -4 z` }), x: x, y: y, side: -1 },
+    { shape: addShape(stage, "path", { d: `M -5 ${half} h 10 V -1 l -3 -3 l -3 4 l -4 -4 z` }), x: x, y: y, side: 1 },
+  ];
 }
 
 // Each ball remembers where it was before the event and where it is after it.
@@ -131,8 +148,9 @@ function drawBalls(before, after) {
     const exists = to[item] ? to[item].exists : from[item].exists;
     if (!exists) continue;  // still being made
     const shape = addShape(stage, "g", {});
-    addShape(shape, "circle", { r: BALL_RADIUS });
-    addShape(shape, "text", { y: 21, class: "item-name" }, item);
+    const space = to[item]?.space ?? 46;  // less in a crowded buffer
+    addShape(shape, "circle", { r: Math.min(BALL_RADIUS, space * 0.4) });
+    if (space >= 30) addShape(shape, "text", { y: 21, class: "item-name" }, item);
     balls.push({ shape: shape, item: item, from: from[item] ?? to[item], to: to[item] });
   }
   return balls;
@@ -158,9 +176,17 @@ function moveTo(shape, x, y) {
 function animate(scene, moment) {
   scene.rate.textContent = `${throughput(scene.state, moment.runTime).toFixed(1)}/s`;
 
-  for (const { shape, name, agent, idle } of scene.paddles) {
+  // Stuck agents wait forever, so they keep shaking after the run has ended.
+  const shakeTime = moment.event.type === "stuck" ? performance.now() / 1000 : moment.screenTime;
+
+  for (const { shape, halves, name, agent, idle } of scene.paddles) {
+    if (halves) {
+      idle.textContent = "crashed";
+      halves.forEach((half) => breakApart(half, moment));
+      continue;
+    }
     idle.textContent = `idle ${idleTime(agent, moment.runTime).toFixed(1)}s`;
-    const shake = agent.status === "waiting" ? 3 * Math.sin(moment.screenTime * 12) : 0;
+    const shake = agent.status === "waiting" ? 3 * Math.sin(shakeTime * 12) : 0;
     moveTo(shape, 0, shake);
     shape.setAttribute("opacity", paddleOpacity(name, agent, moment));
   }
@@ -174,6 +200,12 @@ function animate(scene, moment) {
     moveTo(shape, x + Math.cos(angle) * distance, y + Math.sin(angle) * distance);
     shape.setAttribute("opacity", 1 - moment.progress);
   }
+}
+
+// The halves of a crashed paddle move and tilt away from each other.
+function breakApart({ shape, x, y, side }, { event, progress }) {
+  const amount = event.type === "crashed" ? progress : 1;
+  shape.setAttribute("transform", `translate(${x + 3 * side * amount}, ${y + 4 * side * amount}) rotate(${15 * side * amount})`);
 }
 
 function placeBall({ shape, item, from, to }, { event, progress }) {

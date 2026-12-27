@@ -13,9 +13,10 @@ async function preparePython() {
   }
   // Pyodide has an event loop of its own. We set it aside so ours can run.
   python.runPython(`
-import asyncio, os, sys
+import asyncio, json, os, sys
 asyncio._set_running_loop(None)
 sys.path.insert(0, os.getcwd())
+from broken_queues import SETUPS
 from virtual_time import run_from_json
 `);
   return python;
@@ -23,7 +24,7 @@ from virtual_time import run_from_json
 
 const ready = preparePython();
 ready.then(
-  () => postMessage({ type: "ready" }),
+  (python) => postMessage({ type: "ready", setups: JSON.parse(python.runPython("json.dumps(SETUPS)")) }),
   (error) => postMessage({ type: "error", message: error.message })
 );
 
