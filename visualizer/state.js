@@ -20,6 +20,7 @@ function buildState(events, count) {
 // Changes the state to include one more event.
 function applyEvent(state, event) {
   const agent = state.agents[event.agent];
+  if (agent) trackIdleTime(agent, event);
 
   switch (event.type) {
     case "run_started":
@@ -86,8 +87,29 @@ function applyEvent(state, event) {
   }
 }
 
+// A wait lasts from an agent's first "wait" until it does anything else.
+function trackIdleTime(agent, event) {
+  if (event.type === "wait") {
+    agent.waitingSince ??= event.time;  // keep the first one if it waits twice
+  } else if (agent.waitingSince !== null) {
+    agent.idle += event.time - agent.waitingSince;
+    agent.waitingSince = null;
+  }
+}
+
+// Idle time so far, including a wait that isn't over yet.
+function idleTime(agent, runTime) {
+  const current = agent.waitingSince === null ? 0 : runTime - agent.waitingSince;
+  return agent.idle + current;
+}
+
+// Items finished per second so far.
+function throughput(state, runTime) {
+  return runTime > 0 ? state.done / runTime : 0;
+}
+
 function addAgents(state, role, letter, howMany) {
   for (let n = 1; n <= howMany; n++) {
-    state.agents[`${letter}${n}`] = { role: role, status: "ready", item: null };
+    state.agents[`${letter}${n}`] = { role: role, status: "ready", item: null, idle: 0, waitingSince: null };
   }
 }

@@ -13,9 +13,22 @@ async function loadEvents(path) {
   return text.trim().split("\n").map((line) => JSON.parse(line));
 }
 
-function describe(event) {
-  const parts = [event.agent, event.type, event.item, event.reason];
-  return parts.filter((part) => part !== undefined).join("  ");
+// Says what happened in a plain sentence.
+function describe({ type, agent, item, reason, attempt }) {
+  switch (type) {
+    case "run_started": return "The run starts";
+    case "make_started": return `${agent} starts making ${item}`;
+    case "wait": return `${agent} is waiting: the buffer is ${reason}`;
+    case "put": return `${agent} puts ${item} in the buffer`;
+    case "get": return `${agent} takes ${item} from the buffer`;
+    case "work_started":
+      return attempt === 1 ? `${agent} starts working on ${item}` : `${agent} tries ${item} again`;
+    case "attempt_failed": return `${agent}'s attempt at ${item} failed`;
+    case "done": return `${agent} finished ${item}`;
+    case "failed": return `${agent} gave up on ${item}`;
+    case "closed": return "The buffer closes: no more items are coming";
+    case "stopped": return `${agent} is finished`;
+  }
 }
 
 async function start() {
@@ -55,7 +68,7 @@ async function start() {
     slider.value = player.screenTime;
     find("play").textContent = player.playing ? "Pause" : "Play";
     caption.textContent =
-      `Event ${moment.count} of ${events.length}, run clock ${moment.runTime.toFixed(2)}s: ${describe(moment.event)}`;
+      `${moment.runTime.toFixed(2)}s: ${describe(moment.event)} (${moment.count} of ${events.length})`;
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);

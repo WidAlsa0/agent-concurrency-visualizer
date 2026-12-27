@@ -70,6 +70,7 @@ text { font-size: 19px; }
 .heading { font-size: 17px; text-anchor: middle; }
 .producer { text-anchor: end; }
 .consumer { text-anchor: start; }
+.idle { font-size: 14px; opacity: 0.6; }
 .item-name { font-size: 14px; text-anchor: middle; }
 .count { font-size: 24px; text-anchor: middle; }
 .count-label { font-size: 15px; text-anchor: middle; }

@@ -63,9 +63,11 @@ function addShape(parent, tag, attributes, text = "") {
 // Draws everything for one event, and returns the shapes that `animate` will move.
 function drawScene(before, after, event) {
   stage.replaceChildren();  // remove the old picture
-  drawWords(after);
+  const rate = drawWords(after);
   drawSlots(after);
   return {
+    state: after,
+    rate: rate,
     paddles: drawPaddles(after),
     balls: drawBalls(before, after),
     pieces: event.type === "done" ? drawPieces(before, event) : [],
@@ -79,11 +81,15 @@ function drawWords(state) {
   addShape(stage, "text", { x: BUFFER_X, y: 24, class: "heading" }, buffer);
   addShape(stage, "text", { x: CONSUMER_X, y: 24, class: "heading" }, "CONSUMERS");
 
-  ["made", "done", "failed"].forEach((label, index) => {
-    const x = BUFFER_X + (index - 1) * 50;
-    addShape(stage, "text", { x: x, y: 322, class: "count" }, state[label]);
-    addShape(stage, "text", { x: x, y: 336, class: "count-label" }, label);
-  });
+  drawCount(-108, "produced", state.made);
+  drawCount(-36, "completed", state.done);
+  drawCount(36, "failed", state.failed);
+  return drawCount(108, "throughput", "");  // `animate` fills this one in
+}
+
+function drawCount(offset, label, value) {
+  addShape(stage, "text", { x: BUFFER_X + offset, y: 336, class: "count-label" }, label);
+  return addShape(stage, "text", { x: BUFFER_X + offset, y: 322, class: "count" }, value);
 }
 
 // Draws [ ] around each slot.
@@ -106,11 +112,12 @@ function drawPaddles(state) {
   return Object.entries(state.agents).map(([name, agent]) => {
     const { x, y, inward, paddleHeight } = agentPosition(state, name);
     addShape(stage, "text", { x: x - inward * 16, y: y + 4, class: agent.role }, name);
+    const idle = addShape(stage, "text", { x: x - inward * 16, y: y + 19, class: `${agent.role} idle` });
     const shape = addShape(stage, "rect", {
       x: x - 5, y: y - paddleHeight / 2, width: 10, height: paddleHeight, rx: 2,
       class: agent.status === "failed" ? "hollow" : "paddle",
     });
-    return { shape: shape, name: name, agent: agent };
+    return { shape: shape, name: name, agent: agent, idle: idle };
   });
 }
 
@@ -149,7 +156,10 @@ function moveTo(shape, x, y) {
 }
 
 function animate(scene, moment) {
-  for (const { shape, name, agent } of scene.paddles) {
+  scene.rate.textContent = `${throughput(scene.state, moment.runTime).toFixed(1)}/s`;
+
+  for (const { shape, name, agent, idle } of scene.paddles) {
+    idle.textContent = `idle ${idleTime(agent, moment.runTime).toFixed(1)}s`;
     const shake = agent.status === "waiting" ? 3 * Math.sin(moment.screenTime * 12) : 0;
     moveTo(shape, 0, shake);
     shape.setAttribute("opacity", paddleOpacity(name, agent, moment));
