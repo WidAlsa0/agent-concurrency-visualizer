@@ -9,6 +9,8 @@ BUFFER_SIZES = [1, 2, 4, 8]
 TEAMS = [(2, 3), (2, 6), (1, 7), (2, 7)]  # producers, consumers
 RUNS = 100  # one seed per run
 ITEMS = 40  # split between the producers
+MAKE_TIME = (0.2, 0.6)  # shortest and longest, in seconds
+WORK_TIME = (0.5, 1.5)  # slower than the default, so consumers can be the bottleneck
 
 
 def idle_time(events, agent):
@@ -29,6 +31,7 @@ def measure(producers, consumers, capacity, seed):
     events = run_virtually(Settings(
         capacity=capacity, producers=producers, consumers=consumers,
         items_per_producer=ITEMS // producers, seed=seed,
+        make_time=MAKE_TIME, work_time=WORK_TIME,
     ))
     completed = sum(event["type"] == "done" for event in events)
     idle = mean(idle_time(events, f"P{n}") for n in range(1, producers + 1))
