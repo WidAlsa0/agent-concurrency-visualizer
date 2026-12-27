@@ -2,7 +2,7 @@
 // so the animation never freezes while Python loads or works.
 import { loadPyodide } from "https://cdn.jsdelivr.net/npm/pyodide@314.0.8/pyodide.mjs";
 
-const FILES = ["bounded_queue.py", "agents.py", "event_log.py", "run_agents.py", "virtual_time.py"];
+const FILES = ["bounded_queue.py", "broken_queues.py", "agents.py", "event_log.py", "run_agents.py", "virtual_time.py"];
 
 async function preparePython() {
   const python = await loadPyodide();

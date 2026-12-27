@@ -10,7 +10,7 @@ from bounded_queue import BoundedQueue, QueueClosed
 from event_log import EventLog
 
 
-def random_settings(seed):
+def random_settings(seed, bug=""):
     rng = random.Random(seed)
     return Settings(
         capacity=rng.randint(1, 4),
@@ -20,11 +20,12 @@ def random_settings(seed):
         work_time=(0, 0.001),
         failure_rate=rng.choice([0, 0.3, 0.7, 1]),
         seed=seed,
+        bug=bug,
     )
 
 
-def run_and_check(seed, time_limit=5):
-    settings = random_settings(seed)
+def run_and_check(seed, time_limit=5, bug=""):
+    settings = random_settings(seed, bug)
     log = EventLog()
     asyncio.run(asyncio.wait_for(run_agents.run(settings, log), time_limit))
     check_log(log.events, settings)
@@ -103,45 +104,16 @@ def test_close_wakes_a_waiting_producer():
 
 # Broken queues must be noticed. Otherwise the tests above prove little.
 
-class IfInsteadOfWhile(BoundedQueue):
-    async def get(self, agent):
-        async with self.lock:
-            if not self.buffer and not self.closed:  # should be "while"
-                self.record("wait", agent, reason="empty")
-                await self.not_empty.wait()
-            if not self.buffer and self.closed:
-                raise QueueClosed
-            item = self.buffer.popleft()
-            self.record("get", agent, item=item)
-            self.not_full.notify()
-        return item
-
-
-class NoWakeUpOnClose(BoundedQueue):
-    async def close(self):
-        async with self.lock:
-            self.closed = True  # nobody is notified
-            self.log.record("closed", depth=len(self.buffer))
-
-
-class IgnoresCapacity(BoundedQueue):
-    async def put(self, item, agent):
-        async with self.lock:
-            self.buffer.append(item)  # never checks for space
-            self.record("put", agent, item=item)
-            self.not_empty.notify()
-
-
 @pytest.mark.parametrize(
-    "broken_queue, expected_error",
+    "bug, expected_error",
     [
-        (IfInsteadOfWhile, ExceptionGroup),  # a consumer crashes
-        (NoWakeUpOnClose, TimeoutError),     # the run never finishes
-        (IgnoresCapacity, AssertionError),   # check_log complains
+        ("if", ExceptionGroup),                         # a consumer crashes
+        ("no_lock", (ExceptionGroup, AssertionError)),  # a crash, or too many items
+        ("no_signal", TimeoutError),                    # the run never finishes
+        ("no_limit", AssertionError),                   # check_log complains
     ],
 )
-def test_broken_queue_is_noticed(broken_queue, expected_error, monkeypatch):
-    monkeypatch.setattr(run_agents, "BoundedQueue", broken_queue)
+def test_broken_queue_is_noticed(bug, expected_error):
     with pytest.raises(expected_error):
         for seed in range(300):
-            run_and_check(seed, time_limit=3)
+            run_and_check(seed, time_limit=3, bug=bug)

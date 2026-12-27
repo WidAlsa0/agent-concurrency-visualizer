@@ -33,9 +33,15 @@ class VirtualTimeLoop(asyncio.BaseEventLoop):
 
 
 def run_virtually(settings):
+    """Returns the events of one run, even if the run crashed or got stuck."""
     with asyncio.Runner(loop_factory=VirtualTimeLoop) as runner:
         log = EventLog(clock=runner.get_loop().time)
-        runner.run(run_agents.run(settings, log))
+        try:
+            runner.run(run_agents.run(settings, log))
+        except Stuck:
+            log.record("stuck")
+        except ExceptionGroup:
+            pass  # an agent crashed, and the log already says so
     return log.events
 
 
