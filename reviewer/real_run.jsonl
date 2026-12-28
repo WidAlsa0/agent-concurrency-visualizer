@@ -1,0 +1,116 @@
+{"seq": 1, "time": 0.001, "type": "run_started", "settings": {"drafts_capacity": 2, "revisions_capacity": 2, "writers": 3, "reviewers": 1, "terms": 6, "write_time": [2.0, 4.0], "review_time": [1.0, 2.0], "rejection_rate": 0.4, "max_reviews": 3, "seed": 1}, "terms": ["deadlock", "backpressure", "livelock", "semaphore", "race condition", "lock"], "model": "claude-haiku-5-5", "cost": 0.0}
+{"seq": 2, "time": 0.002, "type": "write_started", "agent": "W1", "item": "deadlock", "draft": 1, "cost": 0.0}
+{"seq": 3, "time": 0.207, "type": "write_started", "agent": "W2", "item": "backpressure", "draft": 1, "cost": 0.0}
+{"seq": 4, "time": 0.209, "type": "write_started", "agent": "W3", "item": "livelock", "draft": 1, "cost": 0.0}
+{"seq": 5, "time": 0.211, "type": "wait", "buffer": "drafts", "agent": "R1", "reason": "empty", "depth": 0, "cost": 0.0}
+{"seq": 6, "time": 1.387, "type": "written", "agent": "W1", "item": "deadlock", "draft": 1, "text": "A deadlock is a situation where two or more processes are each waiting for a resource held by another, so none of them can ever continue.", "cost": 5.1e-05}
+{"seq": 7, "time": 1.387, "type": "put", "buffer": "drafts", "agent": "W1", "item": "deadlock", "depth": 1, "cost": 5.1e-05}
+{"seq": 8, "time": 1.388, "type": "write_started", "agent": "W1", "item": "semaphore", "draft": 1, "cost": 5.1e-05}
+{"seq": 9, "time": 1.39, "type": "get", "buffer": "drafts", "agent": "R1", "item": "deadlock", "depth": 0, "cost": 5.1e-05}
+{"seq": 10, "time": 1.39, "type": "review_started", "agent": "R1", "item": "deadlock", "draft": 1, "cost": 5.1e-05}
+{"seq": 11, "time": 1.39, "type": "rejected", "agent": "R1", "item": "deadlock", "draft": 1, "note": "This has 26 words, and the limit is 25.", "cost": 5.1e-05}
+{"seq": 12, "time": 1.391, "type": "put", "buffer": "revisions", "agent": "R1", "item": "deadlock", "depth": 1, "cost": 5.1e-05}
+{"seq": 13, "time": 1.391, "type": "wait", "buffer": "drafts", "agent": "R1", "reason": "empty", "depth": 0, "cost": 5.1e-05}
+{"seq": 14, "time": 1.393, "type": "written", "agent": "W2", "item": "backpressure", "draft": 1, "text": "Backpressure is a mechanism where a slow consumer signals a fast producer to slow down, preventing buffers from overflowing and the system from being overwhelmed.", "cost": 0.000109}
+{"seq": 15, "time": 1.393, "type": "put", "buffer": "drafts", "agent": "W2", "item": "backpressure", "depth": 1, "cost": 0.000109}
+{"seq": 16, "time": 1.393, "type": "get", "buffer": "revisions", "agent": "W2", "item": "deadlock", "depth": 0, "cost": 0.000109}
+{"seq": 17, "time": 1.394, "type": "write_started", "agent": "W2", "item": "deadlock", "draft": 2, "cost": 0.000109}
+{"seq": 18, "time": 1.396, "type": "get", "buffer": "drafts", "agent": "R1", "item": "backpressure", "depth": 0, "cost": 0.000109}
+{"seq": 19, "time": 1.396, "type": "review_started", "agent": "R1", "item": "backpressure", "draft": 1, "cost": 0.000109}
+{"seq": 20, "time": 1.417, "type": "written", "agent": "W3", "item": "livelock", "draft": 1, "text": "Livelock is when concurrent tasks keep responding to each other and changing state, yet none of them ever makes actual progress.", "cost": 0.00016}
+{"seq": 21, "time": 1.417, "type": "put", "buffer": "drafts", "agent": "W3", "item": "livelock", "depth": 1, "cost": 0.00016}
+{"seq": 22, "time": 1.417, "type": "write_started", "agent": "W3", "item": "race condition", "draft": 1, "cost": 0.00016}
+{"seq": 23, "time": 2.014, "type": "written", "agent": "W2", "item": "deadlock", "draft": 2, "text": "A deadlock happens when two or more processes each wait for a resource held by another, so none of them can ever proceed.", "cost": 0.000217}
+{"seq": 24, "time": 2.014, "type": "put", "buffer": "drafts", "agent": "W2", "item": "deadlock", "depth": 2, "cost": 0.000217}
+{"seq": 25, "time": 2.015, "type": "write_started", "agent": "W2", "item": "lock", "draft": 1, "cost": 0.000217}
+{"seq": 26, "time": 2.045, "type": "written", "agent": "W1", "item": "semaphore", "draft": 1, "text": "A semaphore is a counter-based synchronization tool that controls how many threads or processes can access a shared resource at the same time.", "cost": 0.000268}
+{"seq": 27, "time": 2.046, "type": "wait", "buffer": "drafts", "agent": "W1", "item": "semaphore", "reason": "full", "depth": 2, "cost": 0.000268}
+{"seq": 28, "time": 2.351, "type": "written", "agent": "W3", "item": "race condition", "draft": 1, "text": "A race condition happens when two or more threads or processes access shared data at the same time, and the final result depends on which one finishes first.", "cost": 0.000319}
+{"seq": 29, "time": 2.351, "type": "wait", "buffer": "drafts", "agent": "W3", "item": "race condition", "reason": "full", "depth": 2, "cost": 0.000319}
+{"seq": 30, "time": 2.42, "type": "approved", "agent": "R1", "item": "backpressure", "draft": 1, "note": "Correct and clear; 'buffers' and 'producer' are slightly technical, but the core idea is conveyed...", "cost": 0.000383}
+{"seq": 31, "time": 2.42, "type": "get", "buffer": "drafts", "agent": "R1", "item": "livelock", "depth": 1, "cost": 0.000383}
+{"seq": 32, "time": 2.42, "type": "review_started", "agent": "R1", "item": "livelock", "draft": 1, "cost": 0.000383}
+{"seq": 33, "time": 2.422, "type": "put", "buffer": "drafts", "agent": "W1", "item": "semaphore", "depth": 2, "cost": 0.000383}
+{"seq": 34, "time": 2.423, "type": "wait", "buffer": "revisions", "agent": "W1", "reason": "empty", "depth": 0, "cost": 0.000383}
+{"seq": 35, "time": 2.859, "type": "written", "agent": "W2", "item": "lock", "draft": 1, "text": "A lock is a synchronization mechanism that lets only one thread at a time access a shared resource, making others wait until it is released.", "cost": 0.000435}
+{"seq": 36, "time": 2.859, "type": "wait", "buffer": "drafts", "agent": "W2", "item": "lock", "reason": "full", "depth": 2, "cost": 0.000435}
+{"seq": 37, "time": 3.269, "type": "approved", "agent": "R1", "item": "livelock", "draft": 1, "note": "Correct and clear; captures the key idea that tasks stay active yet never finish any...", "cost": 0.000492}
+{"seq": 38, "time": 3.269, "type": "get", "buffer": "drafts", "agent": "R1", "item": "deadlock", "depth": 1, "cost": 0.000492}
+{"seq": 39, "time": 3.27, "type": "review_started", "agent": "R1", "item": "deadlock", "draft": 2, "cost": 0.000492}
+{"seq": 40, "time": 3.272, "type": "put", "buffer": "drafts", "agent": "W3", "item": "race condition", "depth": 2, "cost": 0.000492}
+{"seq": 41, "time": 3.272, "type": "wait", "buffer": "revisions", "agent": "W3", "reason": "empty", "depth": 0, "cost": 0.000492}
+{"seq": 42, "time": 4.167, "type": "approved", "agent": "R1", "item": "deadlock", "draft": 2, "note": "Correct and clear; 'processes' and 'resource' may need a brief plain-language gloss for non-programmers.", "cost": 0.000555}
+{"seq": 43, "time": 4.167, "type": "get", "buffer": "drafts", "agent": "R1", "item": "semaphore", "depth": 1, "cost": 0.000555}
+{"seq": 44, "time": 4.167, "type": "review_started", "agent": "R1", "item": "semaphore", "draft": 1, "cost": 0.000555}
+{"seq": 45, "time": 4.169, "type": "put", "buffer": "drafts", "agent": "W2", "item": "lock", "depth": 2, "cost": 0.000555}
+{"seq": 46, "time": 4.169, "type": "wait", "buffer": "revisions", "agent": "W2", "reason": "empty", "depth": 0, "cost": 0.000555}
+{"seq": 47, "time": 4.922, "type": "rejected", "agent": "R1", "item": "semaphore", "draft": 1, "note": "Accurate, but jargon like counter-based, threads, and processes may confuse non-programmers; simplify wording.", "cost": 0.000617}
+{"seq": 48, "time": 4.922, "type": "put", "buffer": "revisions", "agent": "R1", "item": "semaphore", "depth": 1, "cost": 0.000617}
+{"seq": 49, "time": 4.923, "type": "get", "buffer": "drafts", "agent": "R1", "item": "race condition", "depth": 1, "cost": 0.000617}
+{"seq": 50, "time": 4.923, "type": "review_started", "agent": "R1", "item": "race condition", "draft": 1, "cost": 0.000617}
+{"seq": 51, "time": 4.924, "type": "rejected", "agent": "R1", "item": "race condition", "draft": 1, "note": "This has 28 words, and the limit is 25.", "cost": 0.000617}
+{"seq": 52, "time": 4.924, "type": "put", "buffer": "revisions", "agent": "R1", "item": "race condition", "depth": 2, "cost": 0.000617}
+{"seq": 53, "time": 4.925, "type": "get", "buffer": "drafts", "agent": "R1", "item": "lock", "depth": 0, "cost": 0.000617}
+{"seq": 54, "time": 4.925, "type": "review_started", "agent": "R1", "item": "lock", "draft": 1, "cost": 0.000617}
+{"seq": 55, "time": 4.929, "type": "get", "buffer": "revisions", "agent": "W1", "item": "semaphore", "depth": 1, "cost": 0.000617}
+{"seq": 56, "time": 4.93, "type": "write_started", "agent": "W1", "item": "semaphore", "draft": 2, "cost": 0.000617}
+{"seq": 57, "time": 4.934, "type": "get", "buffer": "revisions", "agent": "W3", "item": "race condition", "depth": 0, "cost": 0.000617}
+{"seq": 58, "time": 4.935, "type": "write_started", "agent": "W3", "item": "race condition", "draft": 2, "cost": 0.000617}
+{"seq": 59, "time": 5.561, "type": "written", "agent": "W3", "item": "race condition", "draft": 2, "text": "A race condition occurs when multiple threads or processes access shared data simultaneously, so the outcome depends on which one finishes first.", "cost": 0.000677}
+{"seq": 60, "time": 5.561, "type": "put", "buffer": "drafts", "agent": "W3", "item": "race condition", "depth": 1, "cost": 0.000677}
+{"seq": 61, "time": 5.561, "type": "wait", "buffer": "revisions", "agent": "W3", "reason": "empty", "depth": 0, "cost": 0.000677}
+{"seq": 62, "time": 5.59, "type": "written", "agent": "W1", "item": "semaphore", "draft": 2, "text": "A semaphore is a signal that limits how many workers can use a shared item at once, like a set number of keys for a room.", "cost": 0.000736}
+{"seq": 63, "time": 5.591, "type": "put", "buffer": "drafts", "agent": "W1", "item": "semaphore", "depth": 2, "cost": 0.000736}
+{"seq": 64, "time": 5.591, "type": "wait", "buffer": "revisions", "agent": "W1", "reason": "empty", "depth": 0, "cost": 0.000736}
+{"seq": 65, "time": 5.797, "type": "rejected", "agent": "R1", "item": "lock", "draft": 1, "note": "Correct, but 'synchronization mechanism' and 'thread' are jargon a non-programmer may not grasp; simplify wording.", "cost": 0.000802}
+{"seq": 66, "time": 5.797, "type": "put", "buffer": "revisions", "agent": "R1", "item": "lock", "depth": 1, "cost": 0.000802}
+{"seq": 67, "time": 5.797, "type": "get", "buffer": "drafts", "agent": "R1", "item": "race condition", "depth": 1, "cost": 0.000802}
+{"seq": 68, "time": 5.797, "type": "review_started", "agent": "R1", "item": "race condition", "draft": 2, "cost": 0.000802}
+{"seq": 69, "time": 5.799, "type": "get", "buffer": "revisions", "agent": "W2", "item": "lock", "depth": 0, "cost": 0.000802}
+{"seq": 70, "time": 5.8, "type": "write_started", "agent": "W2", "item": "lock", "draft": 2, "cost": 0.000802}
+{"seq": 71, "time": 6.528, "type": "written", "agent": "W2", "item": "lock", "draft": 2, "text": "A lock is a tool that allows only one worker at a time to use something shared, so others must wait their turn until it is unlocked.", "cost": 0.000864}
+{"seq": 72, "time": 6.528, "type": "put", "buffer": "drafts", "agent": "W2", "item": "lock", "depth": 2, "cost": 0.000864}
+{"seq": 73, "time": 6.528, "type": "wait", "buffer": "revisions", "agent": "W2", "reason": "empty", "depth": 0, "cost": 0.000864}
+{"seq": 74, "time": 6.577, "type": "rejected", "agent": "R1", "item": "race condition", "draft": 2, "note": "Technically correct, but jargon like threads and processes may confuse non-programmers; explain simply, e.g. 'several...", "cost": 0.000929}
+{"seq": 75, "time": 6.577, "type": "put", "buffer": "revisions", "agent": "R1", "item": "race condition", "depth": 1, "cost": 0.000929}
+{"seq": 76, "time": 6.577, "type": "get", "buffer": "drafts", "agent": "R1", "item": "semaphore", "depth": 1, "cost": 0.000929}
+{"seq": 77, "time": 6.577, "type": "review_started", "agent": "R1", "item": "semaphore", "draft": 2, "cost": 0.000929}
+{"seq": 78, "time": 6.578, "type": "rejected", "agent": "R1", "item": "semaphore", "draft": 2, "note": "This has 26 words, and the limit is 25.", "cost": 0.000929}
+{"seq": 79, "time": 6.578, "type": "put", "buffer": "revisions", "agent": "R1", "item": "semaphore", "depth": 2, "cost": 0.000929}
+{"seq": 80, "time": 6.578, "type": "get", "buffer": "drafts", "agent": "R1", "item": "lock", "depth": 0, "cost": 0.000929}
+{"seq": 81, "time": 6.578, "type": "review_started", "agent": "R1", "item": "lock", "draft": 2, "cost": 0.000929}
+{"seq": 82, "time": 6.578, "type": "rejected", "agent": "R1", "item": "lock", "draft": 2, "note": "This has 27 words, and the limit is 25.", "cost": 0.000929}
+{"seq": 83, "time": 6.578, "type": "wait", "buffer": "revisions", "agent": "R1", "item": "lock", "reason": "full", "depth": 2, "cost": 0.000929}
+{"seq": 84, "time": 6.579, "type": "get", "buffer": "revisions", "agent": "W3", "item": "race condition", "depth": 1, "cost": 0.000929}
+{"seq": 85, "time": 6.579, "type": "write_started", "agent": "W3", "item": "race condition", "draft": 3, "cost": 0.000929}
+{"seq": 86, "time": 6.582, "type": "get", "buffer": "revisions", "agent": "W1", "item": "semaphore", "depth": 0, "cost": 0.000929}
+{"seq": 87, "time": 6.582, "type": "write_started", "agent": "W1", "item": "semaphore", "draft": 3, "cost": 0.000929}
+{"seq": 88, "time": 6.584, "type": "put", "buffer": "revisions", "agent": "R1", "item": "lock", "depth": 1, "cost": 0.000929}
+{"seq": 89, "time": 6.584, "type": "wait", "buffer": "drafts", "agent": "R1", "reason": "empty", "depth": 0, "cost": 0.000929}
+{"seq": 90, "time": 6.585, "type": "get", "buffer": "revisions", "agent": "W2", "item": "lock", "depth": 0, "cost": 0.000929}
+{"seq": 91, "time": 6.585, "type": "write_started", "agent": "W2", "item": "lock", "draft": 3, "cost": 0.000929}
+{"seq": 92, "time": 7.155, "type": "written", "agent": "W2", "item": "lock", "draft": 3, "text": "A lock lets only one worker at a time use a shared resource, so others must wait until it is released.", "cost": 0.000983}
+{"seq": 93, "time": 7.155, "type": "put", "buffer": "drafts", "agent": "W2", "item": "lock", "depth": 1, "cost": 0.000983}
+{"seq": 94, "time": 7.155, "type": "wait", "buffer": "revisions", "agent": "W2", "reason": "empty", "depth": 0, "cost": 0.000983}
+{"seq": 95, "time": 7.156, "type": "get", "buffer": "drafts", "agent": "R1", "item": "lock", "depth": 0, "cost": 0.000983}
+{"seq": 96, "time": 7.156, "type": "review_started", "agent": "R1", "item": "lock", "draft": 3, "cost": 0.000983}
+{"seq": 97, "time": 7.166, "type": "written", "agent": "W1", "item": "semaphore", "draft": 3, "text": "A semaphore is a counter that limits how many workers can access a shared resource at the same time.", "cost": 0.001036}
+{"seq": 98, "time": 7.166, "type": "put", "buffer": "drafts", "agent": "W1", "item": "semaphore", "depth": 1, "cost": 0.001036}
+{"seq": 99, "time": 7.167, "type": "wait", "buffer": "revisions", "agent": "W1", "reason": "empty", "depth": 0, "cost": 0.001036}
+{"seq": 100, "time": 7.267, "type": "written", "agent": "W3", "item": "race condition", "draft": 3, "text": "A race condition happens when two or more tasks use the same data at once, so the result changes depending on which task happens to finish first.", "cost": 0.001097}
+{"seq": 101, "time": 7.267, "type": "put", "buffer": "drafts", "agent": "W3", "item": "race condition", "depth": 2, "cost": 0.001097}
+{"seq": 102, "time": 7.268, "type": "wait", "buffer": "revisions", "agent": "W3", "reason": "empty", "depth": 0, "cost": 0.001097}
+{"seq": 103, "time": 7.881, "type": "approved", "agent": "R1", "item": "lock", "draft": 3, "note": "Correct and clear; it explains exclusive access and waiting without jargon.", "cost": 0.001151}
+{"seq": 104, "time": 7.881, "type": "get", "buffer": "drafts", "agent": "R1", "item": "semaphore", "depth": 1, "cost": 0.001151}
+{"seq": 105, "time": 7.881, "type": "review_started", "agent": "R1", "item": "semaphore", "draft": 3, "cost": 0.001151}
+{"seq": 106, "time": 8.613, "type": "approved", "agent": "R1", "item": "semaphore", "draft": 3, "note": "Accurate and clear; counting semaphore described well, though non-programmers may need 'workers' explained as tasks...", "cost": 0.001214}
+{"seq": 107, "time": 8.613, "type": "get", "buffer": "drafts", "agent": "R1", "item": "race condition", "depth": 0, "cost": 0.001214}
+{"seq": 108, "time": 8.614, "type": "review_started", "agent": "R1", "item": "race condition", "draft": 3, "cost": 0.001214}
+{"seq": 109, "time": 8.614, "type": "rejected", "agent": "R1", "item": "race condition", "draft": 3, "note": "This has 27 words, and the limit is 25.", "cost": 0.001214}
+{"seq": 110, "time": 8.614, "type": "dropped", "agent": "R1", "item": "race condition", "draft": 3, "cost": 0.001214}
+{"seq": 111, "time": 8.615, "type": "closed", "buffer": "drafts", "depth": 0, "cost": 0.001214}
+{"seq": 112, "time": 8.615, "type": "closed", "buffer": "revisions", "depth": 0, "cost": 0.001214}
+{"seq": 113, "time": 8.616, "type": "stopped", "agent": "R1", "cost": 0.001214}
+{"seq": 114, "time": 8.616, "type": "stopped", "agent": "W2", "cost": 0.001214}
+{"seq": 115, "time": 8.617, "type": "stopped", "agent": "W1", "cost": 0.001214}
+{"seq": 116, "time": 8.617, "type": "stopped", "agent": "W3", "cost": 0.001214}

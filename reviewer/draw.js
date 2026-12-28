@@ -93,7 +93,7 @@ function drawWords(state, moment, fade) {
     ["approved", state.approved],
     ["sent back", state.sentBack],
     ["dropped", state.dropped],
-    ["throughput", `${perSecond.toFixed(1)}/s`],
+    state.cost === null ? ["throughput", `${perSecond.toFixed(1)}/s`] : ["cost", `$${state.cost.toFixed(4)}`],
   ];
   counts.forEach(([label, value], index) => {
     const x = BUFFER_X - 108 + 72 * index;

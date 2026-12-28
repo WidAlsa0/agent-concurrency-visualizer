@@ -10,7 +10,7 @@ MAX_WORDS = 25
 MAX_NOTE_WORDS = 15
 
 WRITER = f"""You explain concurrency terms to beginners.
-Explain the term in one plain sentence of at most {MAX_WORDS} words."""
+Explain the term in one plain sentence of about 18 words, and never more than {MAX_WORDS}."""
 
 REVIEWER = f"""You review one-sentence explanations of concurrency terms.
 Approve a sentence only if it is correct and someone who has never programmed would understand it.

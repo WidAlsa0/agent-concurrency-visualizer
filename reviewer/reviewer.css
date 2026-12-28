@@ -1,7 +1,13 @@
 /* Everything else comes from ../visualizer/style.css. */
 
+/* The two buttons that choose which run to watch */
+#source { display: flex; justify-content: center; gap: 8px; }
+#source button { padding: 1px 10px; }
+#source .shown { background: var(--ink); color: var(--paper); }
+#gear.unused { visibility: hidden; }
+
 /* Leaves room for the box with the text, so the page still doesn't scroll. */
-#stage { max-height: calc(100vh - 335px); min-height: 240px; }
+#stage { max-height: calc(100vh - 374px); min-height: 210px; }
 
 .ball { cursor: pointer; }
 .rejected-ball { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
@@ -21,7 +27,7 @@
   position: relative;
   box-sizing: border-box;
   max-width: 900px;
-  min-height: 96px;
+  min-height: 124px;
   margin: 10px auto 0;
   padding: 7px 14px 10px;
   border: 1px solid var(--ink);

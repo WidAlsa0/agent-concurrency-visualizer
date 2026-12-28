@@ -16,6 +16,7 @@ function buildState(events, count) {
     papers: {},       // for each term: the latest text, who wrote it, and its review
     lastReview: null, // the term that was reviewed last
     approved: 0, sentBack: 0, dropped: 0,
+    cost: null,       // dollars so far, or null for fake agents
   };
   for (const event of events.slice(0, count)) {
     applyEvent(state, event);
@@ -28,6 +29,7 @@ function applyEvent(state, event) {
   const agent = state.agents[event.agent];
   const paper = state.papers[event.item];
   if (agent) trackIdleTime(agent, event);
+  if (event.cost !== undefined) state.cost = event.cost;
 
   switch (event.type) {
     case "run_started":

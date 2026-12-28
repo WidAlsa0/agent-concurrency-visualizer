@@ -7,6 +7,14 @@ const EVENT_SECONDS = {
   dropped: 0.8,   // ball drops off the screen
   stopped: 0.2,   // paddle fades out
 };
+const TOO_LONG_SECONDS = 2.5;  // for a draft that our own code rejected, which has a short note
+
+function eventSeconds(event, previous) {
+  // Asking the AI always costs something, so if the cost didn't change, our code said no.
+  const wasFree = event.cost !== undefined && event.cost === previous?.cost;
+  if (event.type === "rejected" && wasFree) return TOO_LONG_SECONDS;
+  return EVENT_SECONDS[event.type] ?? 0;
+}
 
 // Gives every event a start and an end on screen.
 function buildTimeline(events) {
@@ -17,7 +25,7 @@ function buildTimeline(events) {
     screenTime += event.time - runTime;  // the run clock moves
     runTime = event.time;
     const start = screenTime;
-    screenTime += EVENT_SECONDS[event.type] ?? 0;  // the run clock stands still
+    screenTime += eventSeconds(event, events[index - 1]);  // the run clock stands still
     return { event: event, count: index + 1, start: start, end: screenTime };
   });
 }

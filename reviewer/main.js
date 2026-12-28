@@ -41,6 +41,27 @@ function showRun(events) {
   chosen = null;
 }
 
+// The two runs you can switch between: a recording of real AI agents, and the latest fake run.
+const runs = {};
+
+function showSource(source) {
+  showRun(runs[source]);
+  for (const button of document.querySelectorAll("#source button")) {
+    const shown = button.dataset.source === source;
+    button.classList.toggle("shown", shown);
+    button.setAttribute("aria-pressed", shown);
+  }
+  // Settings only work for fake agents, because a recording can't change.
+  find("gear").classList.toggle("unused", source === "real");
+  if (source === "real") {
+    find("settings").hidden = true;
+    find("gear").setAttribute("aria-expanded", false);
+  }
+}
+find("source").addEventListener("click", ({ target }) => {
+  if (target.dataset.source && show) showSource(target.dataset.source);
+});
+
 // Every control goes back to following the reviews, then tells the player what to do.
 function control(id, eventName, action) {
   find(id).addEventListener(eventName, () => {
@@ -102,12 +123,16 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 
-// Open with the saved run, so there is something to watch while Python loads.
+// Open with the recording. The fake run is a saved one, until the viewer presses Run.
 async function start() {
-  const events = await loadEvents("run.jsonl");
-  showRun(events);
+  runs.real = await loadEvents("real_run.jsonl");
+  runs.fake = await loadEvents("run.jsonl");
+  showSource("real");
   requestAnimationFrame(frame);
-  setUpSettings({ ...events[0].settings }, showRun);
+  setUpSettings({ ...runs.fake[0].settings }, (events) => {
+    runs.fake = events;
+    showSource("fake");
+  });
 }
 
 // Start with the viewer's own setting, then switch on each click.
