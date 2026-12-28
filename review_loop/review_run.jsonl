@@ -1,0 +1,76 @@
+{"seq": 1, "time": 0.001, "type": "run_started", "settings": {"drafts_capacity": 2, "revisions_capacity": 2, "writers": 3, "reviewers": 1, "terms": 6, "write_time": [2.0, 4.0], "review_time": [1.0, 2.0], "rejection_rate": 0.4, "max_reviews": 3, "seed": 1}, "terms": ["deadlock", "backpressure", "livelock", "semaphore", "race condition", "lock"]}
+{"seq": 2, "time": 0.001, "type": "write_started", "agent": "W1", "item": "deadlock", "draft": 1}
+{"seq": 3, "time": 0.002, "type": "write_started", "agent": "W2", "item": "backpressure", "draft": 1}
+{"seq": 4, "time": 0.002, "type": "write_started", "agent": "W3", "item": "livelock", "draft": 1}
+{"seq": 5, "time": 0.002, "type": "wait", "buffer": "drafts", "agent": "R1", "reason": "empty", "depth": 0}
+{"seq": 6, "time": 2.533, "type": "written", "agent": "W3", "item": "livelock", "draft": 1, "text": "Sample text about livelock."}
+{"seq": 7, "time": 2.534, "type": "put", "buffer": "drafts", "agent": "W3", "item": "livelock", "depth": 1}
+{"seq": 8, "time": 2.534, "type": "write_started", "agent": "W3", "item": "semaphore", "draft": 1}
+{"seq": 9, "time": 2.534, "type": "get", "buffer": "drafts", "agent": "R1", "item": "livelock", "depth": 0}
+{"seq": 10, "time": 2.534, "type": "review_started", "agent": "R1", "item": "livelock", "draft": 1}
+{"seq": 11, "time": 3.146, "type": "written", "agent": "W1", "item": "deadlock", "draft": 1, "text": "Sample text about deadlock."}
+{"seq": 12, "time": 3.146, "type": "put", "buffer": "drafts", "agent": "W1", "item": "deadlock", "depth": 1}
+{"seq": 13, "time": 3.147, "type": "write_started", "agent": "W1", "item": "race condition", "draft": 1}
+{"seq": 14, "time": 3.26, "type": "written", "agent": "W2", "item": "backpressure", "draft": 1, "text": "Sample text about backpressure."}
+{"seq": 15, "time": 3.261, "type": "put", "buffer": "drafts", "agent": "W2", "item": "backpressure", "depth": 2}
+{"seq": 16, "time": 3.261, "type": "write_started", "agent": "W2", "item": "lock", "draft": 1}
+{"seq": 17, "time": 3.593, "type": "approved", "agent": "R1", "item": "livelock", "draft": 1, "note": "Sample note: clear and correct."}
+{"seq": 18, "time": 3.593, "type": "get", "buffer": "drafts", "agent": "R1", "item": "deadlock", "depth": 1}
+{"seq": 19, "time": 3.593, "type": "review_started", "agent": "R1", "item": "deadlock", "draft": 1}
+{"seq": 20, "time": 4.893, "type": "written", "agent": "W3", "item": "semaphore", "draft": 1, "text": "Sample text about semaphore."}
+{"seq": 21, "time": 4.893, "type": "put", "buffer": "drafts", "agent": "W3", "item": "semaphore", "depth": 2}
+{"seq": 22, "time": 4.893, "type": "wait", "buffer": "revisions", "agent": "W3", "reason": "empty", "depth": 0}
+{"seq": 23, "time": 5.052, "type": "approved", "agent": "R1", "item": "deadlock", "draft": 1, "note": "Sample note: clear and correct."}
+{"seq": 24, "time": 5.052, "type": "get", "buffer": "drafts", "agent": "R1", "item": "backpressure", "depth": 1}
+{"seq": 25, "time": 5.053, "type": "review_started", "agent": "R1", "item": "backpressure", "draft": 1}
+{"seq": 26, "time": 6.292, "type": "written", "agent": "W1", "item": "race condition", "draft": 1, "text": "Sample text about race condition."}
+{"seq": 27, "time": 6.292, "type": "put", "buffer": "drafts", "agent": "W1", "item": "race condition", "depth": 2}
+{"seq": 28, "time": 6.293, "type": "wait", "buffer": "revisions", "agent": "W1", "reason": "empty", "depth": 0}
+{"seq": 29, "time": 6.397, "type": "approved", "agent": "R1", "item": "backpressure", "draft": 1, "note": "Sample note: clear and correct."}
+{"seq": 30, "time": 6.397, "type": "get", "buffer": "drafts", "agent": "R1", "item": "semaphore", "depth": 1}
+{"seq": 31, "time": 6.398, "type": "review_started", "agent": "R1", "item": "semaphore", "draft": 1}
+{"seq": 32, "time": 6.813, "type": "written", "agent": "W2", "item": "lock", "draft": 1, "text": "Sample text about lock."}
+{"seq": 33, "time": 6.814, "type": "put", "buffer": "drafts", "agent": "W2", "item": "lock", "depth": 2}
+{"seq": 34, "time": 6.814, "type": "wait", "buffer": "revisions", "agent": "W2", "reason": "empty", "depth": 0}
+{"seq": 35, "time": 8.25, "type": "rejected", "agent": "R1", "item": "semaphore", "draft": 1, "note": "Sample note: use simpler words."}
+{"seq": 36, "time": 8.25, "type": "put", "buffer": "revisions", "agent": "R1", "item": "semaphore", "depth": 1}
+{"seq": 37, "time": 8.25, "type": "get", "buffer": "drafts", "agent": "R1", "item": "race condition", "depth": 1}
+{"seq": 38, "time": 8.25, "type": "review_started", "agent": "R1", "item": "race condition", "draft": 1}
+{"seq": 39, "time": 8.25, "type": "get", "buffer": "revisions", "agent": "W3", "item": "semaphore", "depth": 0}
+{"seq": 40, "time": 8.25, "type": "write_started", "agent": "W3", "item": "semaphore", "draft": 2}
+{"seq": 41, "time": 10.202, "type": "approved", "agent": "R1", "item": "race condition", "draft": 1, "note": "Sample note: clear and correct."}
+{"seq": 42, "time": 10.202, "type": "get", "buffer": "drafts", "agent": "R1", "item": "lock", "depth": 0}
+{"seq": 43, "time": 10.203, "type": "review_started", "agent": "R1", "item": "lock", "draft": 1}
+{"seq": 44, "time": 11.224, "type": "written", "agent": "W3", "item": "semaphore", "draft": 2, "text": "Sample text about semaphore, rewritten because: Sample note: use simpler words."}
+{"seq": 45, "time": 11.225, "type": "put", "buffer": "drafts", "agent": "W3", "item": "semaphore", "depth": 1}
+{"seq": 46, "time": 11.225, "type": "wait", "buffer": "revisions", "agent": "W3", "reason": "empty", "depth": 0}
+{"seq": 47, "time": 11.615, "type": "rejected", "agent": "R1", "item": "lock", "draft": 1, "note": "Sample note: use simpler words."}
+{"seq": 48, "time": 11.615, "type": "put", "buffer": "revisions", "agent": "R1", "item": "lock", "depth": 1}
+{"seq": 49, "time": 11.616, "type": "get", "buffer": "drafts", "agent": "R1", "item": "semaphore", "depth": 0}
+{"seq": 50, "time": 11.616, "type": "review_started", "agent": "R1", "item": "semaphore", "draft": 2}
+{"seq": 51, "time": 11.617, "type": "get", "buffer": "revisions", "agent": "W1", "item": "lock", "depth": 0}
+{"seq": 52, "time": 11.617, "type": "write_started", "agent": "W1", "item": "lock", "draft": 2}
+{"seq": 53, "time": 13.105, "type": "rejected", "agent": "R1", "item": "semaphore", "draft": 2, "note": "Sample note: use simpler words."}
+{"seq": 54, "time": 13.105, "type": "put", "buffer": "revisions", "agent": "R1", "item": "semaphore", "depth": 1}
+{"seq": 55, "time": 13.106, "type": "wait", "buffer": "drafts", "agent": "R1", "reason": "empty", "depth": 0}
+{"seq": 56, "time": 13.106, "type": "get", "buffer": "revisions", "agent": "W2", "item": "semaphore", "depth": 0}
+{"seq": 57, "time": 13.107, "type": "write_started", "agent": "W2", "item": "semaphore", "draft": 3}
+{"seq": 58, "time": 13.955, "type": "written", "agent": "W1", "item": "lock", "draft": 2, "text": "Sample text about lock, rewritten because: Sample note: use simpler words."}
+{"seq": 59, "time": 13.955, "type": "put", "buffer": "drafts", "agent": "W1", "item": "lock", "depth": 1}
+{"seq": 60, "time": 13.955, "type": "wait", "buffer": "revisions", "agent": "W1", "reason": "empty", "depth": 0}
+{"seq": 61, "time": 13.955, "type": "get", "buffer": "drafts", "agent": "R1", "item": "lock", "depth": 0}
+{"seq": 62, "time": 13.955, "type": "review_started", "agent": "R1", "item": "lock", "draft": 2}
+{"seq": 63, "time": 15.322, "type": "approved", "agent": "R1", "item": "lock", "draft": 2, "note": "Sample note: clear and correct."}
+{"seq": 64, "time": 15.322, "type": "wait", "buffer": "drafts", "agent": "R1", "reason": "empty", "depth": 0}
+{"seq": 65, "time": 15.96, "type": "written", "agent": "W2", "item": "semaphore", "draft": 3, "text": "Sample text about semaphore, rewritten because: Sample note: use simpler words."}
+{"seq": 66, "time": 15.961, "type": "put", "buffer": "drafts", "agent": "W2", "item": "semaphore", "depth": 1}
+{"seq": 67, "time": 15.961, "type": "wait", "buffer": "revisions", "agent": "W2", "reason": "empty", "depth": 0}
+{"seq": 68, "time": 15.962, "type": "get", "buffer": "drafts", "agent": "R1", "item": "semaphore", "depth": 0}
+{"seq": 69, "time": 15.962, "type": "review_started", "agent": "R1", "item": "semaphore", "draft": 3}
+{"seq": 70, "time": 17.398, "type": "approved", "agent": "R1", "item": "semaphore", "draft": 3, "note": "Sample note: clear and correct."}
+{"seq": 71, "time": 17.398, "type": "closed", "buffer": "drafts", "depth": 0}
+{"seq": 72, "time": 17.398, "type": "closed", "buffer": "revisions", "depth": 0}
+{"seq": 73, "time": 17.399, "type": "stopped", "agent": "R1"}
+{"seq": 74, "time": 17.399, "type": "stopped", "agent": "W3"}
+{"seq": 75, "time": 17.399, "type": "stopped", "agent": "W1"}
+{"seq": 76, "time": 17.4, "type": "stopped", "agent": "W2"}
