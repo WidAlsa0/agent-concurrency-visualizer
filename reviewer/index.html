@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Writers and Reviewers</title>
+  <link rel="stylesheet" href="../visualizer/style.css">
+  <link rel="stylesheet" href="reviewer.css">
+</head>
+<body>
+  <header>
+    <button id="gear" aria-label="Settings" title="Settings" aria-expanded="false">
+      <svg viewBox="0 0 11 11"><path d="M4 0h3v1h-3zM1 1h2v1h-2zM4 1h3v1h-3zM8 1h2v1h-2zM1 2h9v1h-9zM2 3h7v1h-7zM0 4h4v1h-4zM7 4h4v1h-4zM0 5h4v1h-4zM7 5h4v1h-4zM0 6h4v1h-4zM7 6h4v1h-4zM2 7h7v1h-7zM1 8h9v1h-9zM1 9h2v1h-2zM4 9h3v1h-3zM8 9h2v1h-2zM4 10h3v1h-3z"/></svg>
+    </button>
+    <h1>Agent Concurrency Visualizer</h1>
+    <button id="theme">Light / dark</button>
+  </header>
+
+  <main>
+    <aside id="settings" hidden>
+      <div id="choices"></div>
+      <button id="run" disabled>Loading...</button>
+      <button id="shuffle" title="same settings, new luck" disabled>New Luck</button>
+      <p id="problem"></p>
+    </aside>
+    <svg id="stage" viewBox="0 0 800 350"></svg>
+  </main>
+
+  <input id="position" type="range" min="0" step="any" value="0" aria-label="Position in the run">
+  <div id="controls">
+    <button id="restart">Restart</button>
+    <button id="back" aria-label="Back one event" title="Back one event">
+      <svg class="arrow" viewBox="0 0 9 7"><path d="M5 0h1v1h1v1h1v1h1v1h-1v1h-1v1h-1v1h-1v-3h-5v-1h5z"/></svg>
+    </button>
+    <button id="play">Pause</button>
+    <button id="next" aria-label="Next event" title="Next event">
+      <svg class="arrow" viewBox="0 0 9 7"><path d="M5 0h1v1h1v1h1v1h1v1h-1v1h-1v1h-1v1h-1v-3h-5v-1h5z"/></svg>
+    </button>
+    <select id="speed" aria-label="Speed">
+      <option value="0.5">Slow</option>
+      <option value="1" selected>Normal</option>
+      <option value="2">Fast</option>
+    </select>
+  </div>
+  <p id="caption">Loading the log...</p>
+
+  <section id="reader">
+    <p id="reader-title"></p>
+    <p id="reader-text"></p>
+    <p><span id="reader-stamp"></span><span id="reader-note"></span></p>
+    <div id="time-left"></div>
+  </section>
+
+  <script src="state.js"></script>
+  <script src="timeline.js"></script>
+  <script src="../visualizer/player.js"></script>
+  <script src="draw.js"></script>
+  <script src="reader.js"></script>
+  <script src="settings.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
